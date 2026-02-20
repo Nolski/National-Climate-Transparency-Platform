@@ -29,6 +29,7 @@ import ReportList from './Pages/Reporting/reportList';
 import Faq from './Pages/Faq/faq';
 import UserProfile from './Pages/Users/UserProfile/UserProfile';
 import InfoLayout from './Components/Layout/infoLayout';
+import ApiKeyManagement from './Pages/ApiKeys/apiKeyManagement';
 
 // Lazy Component Loading
 
@@ -166,6 +167,9 @@ const App = () => {
                   <Route path="viewAll" element={<UserManagement />} />
                   <Route path="addUser" element={<AddUser />} />
                   <Route path="updateUser" element={<AddUser />} />
+                </Route>
+                <Route path="/apiKeys" element={<CustomLayout selectedKey="apiKeys" />}>
+                  <Route index element={<ApiKeyManagement />} />
                 </Route>
                 <Route
                   path="/userProfile"

@@ -20,11 +20,11 @@ RUN apk add python3 make g++ && rm -rf /var/cache/apk/* \
 # Copy the rest of the application code
 COPY ./web .
 
-# Install development dependencies
-RUN CI=false yarn install --immutable
+# Install development dependencies (no --immutable; lockfile may drift in dev)
+RUN CI=false yarn install
 
-# Set environment variables
-ARG PORT
+# Set environment variables (PORT default for Podman)
+ARG PORT=3030
 ENV PORT $PORT
 
 ARG REACT_APP_BACKEND=http://localhost:9000

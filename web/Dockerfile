@@ -64,5 +64,7 @@ RUN chmod +x /docker-entrypoint.sh
 ARG NGINX_CONFIG=nginx.conf
 COPY ./web/$NGINX_CONFIG /etc/nginx/conf.d/default.conf
 
-EXPOSE $PORT
+# PORT must have a default for Podman (and when build-args aren't forwarded to final stage)
+ARG PORT=3030
+EXPOSE ${PORT}
 CMD ["nginx", "-g", "daemon off;"]

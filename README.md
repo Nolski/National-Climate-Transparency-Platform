@@ -109,7 +109,10 @@ Change by environment variable `FILE_SERVICE`. Supported types are `LOCAL` (defa
 
 ## Run Services As Containers
 
-* Update [docker compose file](./docker-compose.yml) env variables as required.
+* Create a `.env` file (required for podman-compose / docker-compose):
+  * Copy the example: `cp .env.example .env`
+  * Edit `.env` and set `DB_PWD` (and other values) as needed.
+* Update [docker compose file](./docker-compose-original.yml) env variables as required.
   * Currently all the emails are disabled using env variable `IS_EMAIL_DISABLED`. When the emails are disabled email payload will be printed on the console. User account passwords needs to extract from this console log. Including root user account, search for a log line starting with `Password (temporary)` on national container (`docker logs -f climate-transparency-national-1`).
   * Add / update following environment variables to enable email functionality.
     * `IS_EMAIL_DISABLED`=false

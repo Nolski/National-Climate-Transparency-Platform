@@ -697,7 +697,7 @@ export class UserService {
 		// }
 		const user = new User();
 		user.email = email;
-		user.password = password;
+		user.password = this.passwordHashService.getPasswordHash(password);
 		user.organisation = organisation;
 		// user.organisationType = organisation.organisationType;
 		user.name = name;

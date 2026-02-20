@@ -8,10 +8,12 @@ import { LocalStrategy } from "./strategies/local.strategy";
 import { CaslModule } from "../casl/casl.module";
 import { ApiKeyStrategy } from "./strategies/apikey.strategy";
 import { RefreshTokenStrategy } from "./strategies/refresh-token.strategy";
+import { RestApiKeyStrategy } from "./strategies/rest-apikey.strategy";
 import { UserModule } from "../user/user.module";
 import { UtilModule } from "../util/util.module";
 import { AsyncOperationsModule } from "../async-operations/async-operations.module";
 import { PasswordReset } from "../entities/userPasswordResetToken.entity";
+import { ApiKeyModule } from "../api-key/api-key.module";
 
 
 @Module({
@@ -19,6 +21,7 @@ import { PasswordReset } from "../entities/userPasswordResetToken.entity";
     UserModule,
     PassportModule,
     UtilModule,
+    ApiKeyModule,
     JwtModule.registerAsync({
       useFactory: async (configService: ConfigService) => ({
         secret: configService.get<string>("jwt.userSecret"),
@@ -41,6 +44,7 @@ import { PasswordReset } from "../entities/userPasswordResetToken.entity";
     JwtStrategy,
     ApiKeyStrategy,
     RefreshTokenStrategy,
+    RestApiKeyStrategy,
     Logger,
     PasswordReset,
   ],

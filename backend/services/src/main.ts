@@ -4,7 +4,9 @@ import { NationalAPIModule } from "./national-api/national.api.module";
 import { join } from "path";
 import { buildNestApp } from "./server";
 import { AnalyticsAPIModule } from "./analytics-api/analytics.api.module";
+import { RestApiModule } from "./api/v1/rest-api.module";
 import { existsSync, readFileSync } from "fs";
+import dataSource from "./typeorm.config.service";
 
 async function bootstrap() {
   let module: any;
@@ -22,6 +24,10 @@ async function bootstrap() {
         module = AnalyticsAPIModule;
         httpPath = "stats";
         break;
+      case "rest-api":
+        module = RestApiModule;
+        httpPath = "api/v1";
+        break;
       case "async-operations-handler":
         await asyncHandler();
         console.log("Module initiated", moduleName);
@@ -33,7 +39,25 @@ async function bootstrap() {
 
     const app = await buildNestApp(module, "/" + httpPath);
     if (moduleName == "national-api") {
-      
+      // #region agent log
+      console.log("[MIGRATION] Starting migration run, dataSource migrations:", JSON.stringify(dataSource.options.migrations));
+      // #endregion
+      try {
+        await dataSource.initialize();
+        // #region agent log
+        console.log("[MIGRATION] DataSource initialized, running migrations...");
+        // #endregion
+        const migrations = await dataSource.runMigrations();
+        // #region agent log
+        console.log("[MIGRATION] Migrations completed:", migrations.map(m => m.name));
+        // #endregion
+        await dataSource.destroy();
+      } catch (err) {
+        // #region agent log
+        console.error("[MIGRATION] Migration failed:", err);
+        // #endregion
+      }
+
       if (existsSync('users.csv')) {
         const users = readFileSync("users.csv", "utf8");
         console.log("Inserting users", users);

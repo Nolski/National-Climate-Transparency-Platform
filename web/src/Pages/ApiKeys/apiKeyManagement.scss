@@ -1,0 +1,23 @@
+.api-key-management {
+  .title-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 24px;
+  }
+
+  .body-title {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    .title-icon {
+      font-size: 24px;
+    }
+  }
+
+  .new-key-card {
+    border-color: #faad14;
+    background: #fffbe6;
+  }
+}

@@ -15,9 +15,9 @@ export default () => ({
     username: process.env.DB_USER || "hquser",
     password: process.env.DB_PASSWORD || "",
     database: process.env.DB_NAME || "carbondev",
-    synchronize: process.env.NODE_ENV == "prod" ? true : true,
+    synchronize: process.env.NODE_ENV === "test" ? false : true,
     autoLoadEntities: true,
-    logging: ["error"],
+    logging: process.env.NODE_ENV === "test" ? false : ["error"],
   },
   jwt: {
     expiresIn: process.env.EXPIRES_IN || "15m",

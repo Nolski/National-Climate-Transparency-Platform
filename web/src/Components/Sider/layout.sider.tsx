@@ -8,6 +8,7 @@ import {
   AppstoreOutlined,
   CloudDownloadOutlined,
   DashboardOutlined,
+  KeyOutlined,
   UserOutlined,
 } from '@ant-design/icons';
 import { ClipboardMinus, Coin, GraphUpArrow, Headset, Layers } from 'react-bootstrap-icons';
@@ -61,6 +62,7 @@ const LayoutSider = (props: LayoutSiderProps) => {
 
   if (userInfoState?.userRole === Role.Root || userInfoState?.userRole === Role.Admin) {
     items.push(getItem(t('nav:users'), 'userManagement/viewAll', <UserOutlined />));
+    items.push(getItem('API Keys', 'apiKeys', <KeyOutlined />));
   }
 
   const onClick: MenuProps['onClick'] = (e) => {

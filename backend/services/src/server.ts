@@ -37,16 +37,25 @@ function setupSwagger(
   name: string,
   httpBase: String
 ): void {
-  const config = new DocumentBuilder()
-    .setTitle(`${name.replace("APIModule", " API")}`)
+  const isRestApi = name === 'RestApiModule';
+  const builder = new DocumentBuilder()
+    .setTitle(isRestApi ? 'REST API v1' : `${name.replace("APIModule", " API")}`)
     .setDescription(
-      `RESTful Web API Documentation.`
+      isRestApi
+        ? 'Public read-only REST API. Authenticate with the x-api-key header.'
+        : 'RESTful Web API Documentation.'
     )
-    .setVersion("0.5")
-    .addBearerAuth()
-    .addApiKey()
-    .addServer(`${process.env.DOMAIN_MAP == 'true' ? "/" : ("/" + process.env.NODE_ENV)}`)
-    .build();
+    .setVersion(isRestApi ? '1.0' : '0.5')
+    .addServer(`${process.env.DOMAIN_MAP == 'true' ? "/" : ("/" + process.env.NODE_ENV)}`);
+
+  if (isRestApi) {
+    builder.addApiKey({ type: 'apiKey', name: 'x-api-key', in: 'header' }, 'x-api-key');
+  } else {
+    builder.addBearerAuth();
+    builder.addApiKey();
+  }
+
+  const config = builder.build();
   // ${process.env.NODE_ENV}
   const document = SwaggerModule.createDocument(nestApp, config);
 

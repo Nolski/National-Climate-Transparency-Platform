@@ -117,6 +117,28 @@ services:
     env_file:
       - .env
 
+  rest-api:
+    build:
+      context: .
+      dockerfile: ./backend/services/Dockerfile
+    ports:
+      - "9200:3200"
+    depends_on:
+      - dbmrv
+      - national
+    environment:
+      DB_HOST: dbmrv
+      DB_USER: ${DB_USER}
+      DB_PASSWORD: ${DB_PWD}
+      RUN_PORT: 3200
+      RUN_MODULE: rest-api
+      DOMAIN_MAP: "true"
+      DB_PORT: ${DB_PORT}
+      DB_NAME: ${DB_NAME}
+      NODE_ENV: 'dev'
+    env_file:
+      - .env
+
   async-operations-handler:
     build:
       context: .
